@@ -72,18 +72,18 @@
 
   <div class="divider">&#10070; &mdash; &#10070;</div>
   <section aria-labelledby="booking-title">
-    <p class="label">Appointments</p>
-    <h2 id="booking-title" style="font-size:28px; margin:0 0 8px;">Request an appointment</h2>
+    <p class="label">Appointments · ਮੁਲਾਕਾਤ</p>
+    <h2 id="booking-title" style="font-size:28px; margin:0 0 8px;">Request an appointment<br><span lang="pa">ਮੁਲਾਕਾਤ ਲਈ ਬੇਨਤੀ ਕਰੋ</span></h2>
     <div class="booking">
       <form class="booking-form" id="appointment-form">
-        <label for="booking-name">Your name<input id="booking-name" name="name" autocomplete="name" required maxlength="80" placeholder="Enter your name"></label>
-        <label for="booking-phone">Your phone number<input id="booking-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="+91..." pattern="[0-9+()\\s-]{7,20}"></label>
-        <label for="booking-service">Choose a service<select id="booking-service" name="service" required><option value="">Select a service</option><option>Haircut</option><option>Beard trim</option><option>Facial</option><option>Hair colour</option><option>Bridal makeup</option><option>Other / Not sure</option></select></label>
-        <label for="booking-date">Preferred date<input id="booking-date" name="date" type="date" required></label>
-        <label for="booking-time">Preferred time<select id="booking-time" name="time" required><option value="">Select a time</option><option>9:00 am – 11:00 am</option><option>11:00 am – 1:00 pm</option><option>1:00 pm – 3:00 pm</option><option>3:00 pm – 5:00 pm</option><option>5:00 pm – 7:00 pm</option></select></label>
-        <label for="booking-notes">Anything else? (optional)<textarea id="booking-notes" name="notes" rows="3" maxlength="300" placeholder="Style, preferences or questions"></textarea></label>
-        <button class="btn" type="submit">Send appointment request on WhatsApp</button>
-        <p class="booking-note">This sends your request to the salon on WhatsApp. Your appointment is not confirmed until the salon replies and confirms availability.</p>
+        <label for="booking-name">Your name <span lang="pa">ਤੁਹਾਡਾ ਨਾਮ</span><input id="booking-name" name="name" autocomplete="name" required maxlength="80" placeholder="Enter your name / ਆਪਣਾ ਨਾਮ ਲਿਖੋ"></label>
+        <label for="booking-phone">Your phone number (optional) <span lang="pa">ਤੁਹਾਡਾ ਫ਼ੋਨ ਨੰਬਰ (ਚੋਣਵਾਂ)</span><input id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91..." pattern="[0-9+()\\s-]{7,20}"></label>
+        <label for="booking-service">Choose a service <span lang="pa">ਸੇਵਾ ਚੁਣੋ</span><select id="booking-service" name="service" required><option value="">Select a service / ਸੇਵਾ ਚੁਣੋ</option><option>Haircut / ਵਾਲ ਕਟਵਾਉਣਾ</option><option>Beard trim / ਦਾੜ੍ਹੀ ਸੈੱਟ ਕਰਵਾਉਣਾ</option><option>Facial / ਫੇਸ਼ੀਅਲ</option><option>Hair colour / ਵਾਲਾਂ ਵਿੱਚ ਰੰਗ ਕਰਵਾਉਣਾ</option><option>Bridal makeup / ਦੁਲਹਨ ਦਾ ਮੇਕਅੱਪ</option><option>Other / Not sure · ਹੋਰ / ਪੱਕਾ ਨਹੀਂ</option></select></label>
+        <label for="booking-date">Preferred date <span lang="pa">ਤੁਹਾਡੀ ਪਸੰਦ ਦੀ ਤਾਰੀਖ</span><input id="booking-date" name="date" type="date" required></label>
+        <label for="booking-time">Preferred time <span lang="pa">ਤੁਹਾਡੀ ਪਸੰਦ ਦਾ ਸਮਾਂ</span><select id="booking-time" name="time" required><option value="">Select a time / ਸਮਾਂ ਚੁਣੋ</option><option>9:00 am – 11:00 am</option><option>11:00 am – 1:00 pm</option><option>1:00 pm – 3:00 pm</option><option>3:00 pm – 5:00 pm</option><option>5:00 pm – 7:00 pm</option></select></label>
+        <label for="booking-notes">Anything else? (optional) <span lang="pa">ਹੋਰ ਕੁਝ ਦੱਸਣਾ ਚਾਹੁੰਦੇ ਹੋ? (ਚੋਣਵਾਂ)</span><textarea id="booking-notes" name="notes" rows="3" maxlength="300" placeholder="Style, preferences or questions / ਆਪਣੀ ਪਸੰਦ ਜਾਂ ਸਵਾਲ ਲਿਖੋ"></textarea></label>
+        <button class="btn" type="submit">Send appointment request on WhatsApp<br><span lang="pa">ਵਟਸਐਪ 'ਤੇ ਮੁਲਾਕਾਤ ਦੀ ਬੇਨਤੀ ਭੇਜੋ</span></button>
+        <p class="booking-note">This sends your request to the salon on WhatsApp. Your appointment is not confirmed until the salon replies and confirms availability.<br><span lang="pa">ਇਸ ਨਾਲ ਤੁਹਾਡੀ ਬੇਨਤੀ ਸੈਲੂਨ ਨੂੰ ਵਟਸਐਪ 'ਤੇ ਭੇਜੀ ਜਾਵੇਗੀ। ਸੈਲੂਨ ਵੱਲੋਂ ਜਵਾਬ ਦੇ ਕੇ ਸਮਾਂ ਪੱਕਾ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੀ ਤੁਹਾਡੀ ਮੁਲਾਕਾਤ ਪੱਕੀ ਹੋਵੇਗੀ।</span></p>
       </form>
     </div>
   </section>
@@ -151,7 +151,7 @@
     const message = [
       'Hello Lovish Makeovers! I would like to request an appointment.',
       'Name: ' + data.get('name'),
-      'Phone: ' + data.get('phone'),
+      data.get('phone') ? 'Phone: ' + data.get('phone') : '',
       'Service: ' + data.get('service'),
       'Preferred date: ' + data.get('date'),
       'Preferred time: ' + data.get('time'),
