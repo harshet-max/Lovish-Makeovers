@@ -42,6 +42,18 @@
   .booking-form input:focus-visible, .booking-form select:focus-visible, .booking-form textarea:focus-visible { outline:3px solid #1b2440; outline-offset:2px; }
   .booking-form .btn { width:100%; border:0; cursor:pointer; font:inherit; }
   .booking-note { font-size:12px; line-height:1.6; color:#78623e; text-align:center; margin:0; }
+
+  .offer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .offer-card { background:#fff; border:1px solid #e3d2ab; border-radius:12px; padding:16px 12px; text-align:center; }
+  .offer-card h3 { margin:0 0 8px; color:#1b2440; font-family:'Playfair Display',serif; font-size:19px; font-weight:500; }
+  .offer-card p { margin:0; color:#78623e; font-size:13px; line-height:1.6; }
+  .offer-card .offer-tag { display:inline-block; margin-bottom:8px; color:#b5792a; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; }
+  .loyalty-box { background:#1b2440; color:#fff8ef; border-radius:14px; padding:20px 16px; text-align:center; }
+  .loyalty-box h3 { margin:0 0 8px; color:#fff8ef; font-family:'Playfair Display',serif; font-size:23px; font-weight:500; }
+  .loyalty-box p { margin:0 auto 14px; max-width:560px; font-size:13px; line-height:1.7; color:#f4e7d1; }
+  .loyalty-box .btn { background:#e8832c; }
+  @media (min-width:700px) { .offer-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } }
+  @media (max-width:380px) { .offer-grid { grid-template-columns:1fr; } }
   footer { text-align: center; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid #e3d2ab; font-size: 12px; color: #8a6a33; }
   @media (min-width: 700px) {
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -101,7 +113,50 @@
 
   <div class="divider">&#10070; &mdash; &#10070;</div>
 
-  <p class="label">Gallery</p>
+
+  <div class="divider">&#10070; &mdash; &#10070;</div>
+
+  <section aria-labelledby="offers-title">
+    <p class="label">Offers &amp; packages · ਆਫ਼ਰ ਅਤੇ ਪੈਕੇਜ</p>
+    <h2 id="offers-title" style="font-size:28px; margin:0 0 8px;">Find your perfect offer</h2>
+    <p style="text-align:center; font-size:13px; line-height:1.6; color:#78623e; margin:0 0 16px;">Ask us on WhatsApp for current prices, availability and package details.</p>
+    <div class="offer-grid">
+      <article class="offer-card">
+        <span class="offer-tag">Combo deals</span>
+        <h3>More in one visit</h3>
+        <p>Ask about combinations such as a haircut with beard styling, or a facial with a haircut.</p>
+      </article>
+      <article class="offer-card">
+        <span class="offer-tag">Wedding packages</span>
+        <h3>Your big day</h3>
+        <p>Enquire about bridal makeup, groom grooming and wedding-preparation packages.</p>
+      </article>
+      <article class="offer-card">
+        <span class="offer-tag">Limited-time deals</span>
+        <h3>Special moments</h3>
+        <p>Ask the salon which seasonal or limited-time deals are currently available.</p>
+      </article>
+      <article class="offer-card">
+        <span class="offer-tag">Loyalty club</span>
+        <h3>Thanks for coming back</h3>
+        <p>Ask the salon about joining the loyalty programme and upcoming member rewards.</p>
+      </article>
+    </div>
+    <a class="btn" style="margin-top:16px;" href="https://wa.me/916284519912?text=Hello%20Lovish%20Makeovers%2C%20please%20tell%20me%20about%20your%20current%20combo%20deals%2C%20wedding%20packages%2C%20limited-time%20offers%20and%20loyalty%20programme." target="_blank" rel="noopener noreferrer">Ask about offers on WhatsApp</a>
+  </section>
+
+  <div class="divider">&#10070; &mdash; &#10070;</div>
+
+  <section aria-labelledby="loyalty-title">
+    <p class="label">Loyalty · ਵਫ਼ਾਦਾਰੀ</p>
+    <div class="loyalty-box">
+      <h3 id="loyalty-title">A little thank-you for coming back</h3>
+      <p>We’re planning a loyalty programme for returning customers. Contact the salon to ask about joining and future rewards. Verified visits, points tracking and a personal rewards dashboard will be introduced as a separate upgrade.</p>
+      <a class="btn" href="https://wa.me/916284519912?text=Hello%20Lovish%20Makeovers%2C%20I%27m%20interested%20in%20your%20loyalty%20programme.%20Please%20tell%20me%20how%20to%20join." target="_blank" rel="noopener noreferrer">Enquire about loyalty</a>
+    </div>
+  </section>
+
+    <p class="label">Gallery</p>
   <div class="grid gallery">
     <figure><img src="team.jpg" alt="Lovish Makeovers team" loading="lazy" decoding="async"><figcaption>Our team</figcaption></figure>
     <figure><img src="fade.jpg" alt="Fade haircut" loading="lazy" decoding="async"><figcaption>Fade haircuts</figcaption></figure>
