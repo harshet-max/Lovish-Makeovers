@@ -16,6 +16,10 @@ The site is a lightweight static HTML page hosted with GitHub Pages.
 
 Prices are starting prices and may vary by service requirements. Customers should confirm the final quote with the salon.
 
+## Offers and loyalty preview
+
+The website includes enquiry cards for combo deals, wedding packages and current limited-time offers. It also introduces the planned loyalty programme. Verified visit tracking, points and customer/staff dashboards are not active yet; those require a separate backend/database upgrade.
+
 ## Contact
 
 - Phone / WhatsApp: +91 62845 19912
