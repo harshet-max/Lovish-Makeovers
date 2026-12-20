@@ -11,21 +11,21 @@
 <meta property="og:image" content="og.jpg">
 <link rel="icon" href="icon-512.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Lovish Makeover's | Unisex Salon, Garhdiwala</title>
+<title>Lovish Makeovers | Unisex Salon, Garhdiwala</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #faf6ee; font-family: 'Inter', sans-serif; color: #444; }
-  .wrap { width: min(100% - 2rem, 680px); margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) 0; }
+  .wrap { width: min(100% - 2rem, 900px); margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) 0; }
   .label { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: #b5792a; text-align: center; margin: 0 0 14px; }
   h1, h2 { font-family: 'Playfair Display', serif; color: #1b2440; font-weight: 500; text-align: center; }
-  h1 { font-size: 32px; margin: 0 0 8px; }
+  h1 { font-size: clamp(30px, 5vw, 42px); margin: 0 0 8px; }
   .tagline { font-family: 'Playfair Display', serif; font-style: italic; text-align: center; margin: 0 0 20px; }
   .line { width: 70px; height: 1.5px; background: linear-gradient(90deg, #d8a84a, #e8832c); margin: 0 auto 10px; }
   a:focus-visible { outline: 3px solid #1b2440; outline-offset: 3px; }
-  .btn { display: block; text-decoration: none; background: #e8832c; color: #fff8ef; font-size: 14px; font-weight: 500; padding: 12px; border-radius: 999px; text-align: center; margin-bottom: 10px; box-shadow: 0 0 14px rgba(232,131,44,0.35); }
+  .btn { display: block; text-decoration: none; background: #e8832c; color: #fff8ef; font-size: 14px; font-weight: 500; padding: 12px; border-radius: 999px; text-align: center; margin: 0 auto 10px; box-shadow: 0 0 14px rgba(232,131,44,0.35); max-width: 420px; }
   .divider { text-align: center; color: #d8a84a; letter-spacing: 4px; margin: 1.8rem 0; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .card { background: #fff; border: 1px solid #e3d2ab; border-radius: 12px; padding: 14px 10px; text-align: center; }
   .card.wide { grid-column: 1 / -1; }
   .card b { display: block; color: #1b2440; font-size: 14px; margin-bottom: 2px; }
@@ -35,30 +35,41 @@
   .gallery figcaption { font-size: 12px; text-align: center; color: #1b2440; margin-top: 4px; }
   .box { background: #fff; border: 1px solid #e3d2ab; border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 14px; }
   footer { text-align: center; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid #e3d2ab; font-size: 12px; color: #8a6a33; }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card.wide { grid-column: auto; }
+    .gallery img { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 360px) {
+    .wrap { width: min(100% - 1.25rem, 900px); }
+    .grid { gap: 7px; }
+    .card { padding: 12px 7px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <p class="label">Unisex Salon · Garhdiwala</p>
-  <h1>Lovish Makeover's</h1>
+  <h1>Lovish Makeovers</h1>
   <div class="line"></div>
   <p class="tagline">Look good. Feel great.</p>
 
-  <a class="btn" href="tel:+916284519912">Call now</a>
-  <a class="btn" href="https://wa.me/916284519912">Book on WhatsApp</a>
-  <a class="btn" href="https://www.instagram.com/lovish_makeovers">Visit Instagram</a>
+  <a class="btn" href="tel:+916284519912" aria-label="Call Lovish Makeovers">Call now · +91 62845 19912</a>
+  <a class="btn" href="https://wa.me/916284519912?text=Hello%20Lovish%20Makeovers%2C%20I%27d%20like%20to%20enquire%20about%20an%20appointment." aria-label="Enquire or book on WhatsApp">Enquire / Book on WhatsApp</a>
+  <a class="btn" href="https://www.instagram.com/lovish_makeovers" target="_blank" rel="noopener noreferrer">Visit Instagram</a>
 
   <div class="divider">&#10070; &mdash; &#10070;</div>
 
-  <p class="label">Services</p>
+  <p class="label" id="services">Services &amp; starting prices</p>
   <div class="grid">
     <div class="card"><b>Haircut</b><span>from ₹100</span></div>
     <div class="card"><b>Beard trim</b><span>from ₹80</span></div>
     <div class="card"><b>Facial</b><span>from ₹100</span></div>
-    <div class="card"><b>Hair colour</b><span>From ₹300</span></div>
+    <div class="card"><b>Hair colour</b><span>from ₹300</span></div>
     <div class="card wide"><b>Bridal makeup</b><span>from ₹5000</span></div>
   </div>
+  <p style="font-size:12px; text-align:center; color:#8a6a33;">Final prices may vary by style, hair length and service requirements. Please confirm the quote with the salon.</p>
 
   <div class="divider">&#10070; &mdash; &#10070;</div>
 
@@ -87,11 +98,11 @@
   <div class="box">
     <p class="label">Location</p>
     <p style="margin:0 0 14px; line-height:1.6;">PQW5+7XJ, Garhdiwala Koi Rd,<br>Garhdiwala, Punjab 144207</p>
-    <a class="btn" style="display:inline-block; padding:10px 20px; margin:0;" href="https://www.google.com/maps/search/?api=1&query=PQW5%2B7XJ%20Garhdiwala%20Koi%20Rd%20Garhdiwala%20Punjab%20144207">Open in Google Maps</a>
+    <a class="btn" style="display:inline-block; padding:10px 20px; margin:0;" href="https://www.google.com/maps/search/?api=1&amp;query=PQW5%2B7XJ%20Garhdiwala%20Koi%20Rd%20Garhdiwala%20Punjab%20144207" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
   </div>
 
   <footer>
-    <div style="font-family:'Playfair Display', serif; font-size:15px; color:#1b2440; margin-bottom:6px;">Lovish Makeover's · Unisex Salon</div>
+    <div style="font-family:'Playfair Display', serif; font-size:15px; color:#1b2440; margin-bottom:6px;">Lovish Makeovers · Unisex Salon</div>
     <div>+91 62845 19912</div>
     <div>@lovish_makeovers</div>
   </footer>
