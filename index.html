@@ -118,6 +118,34 @@ a{color:inherit}button,input,select,textarea{font:inherit}a:focus-visible,button
 }
 @media(prefers-reduced-motion:reduce){.hero-photo img,.back-top{transition:none}}
 
+
+/* Premium customer reviews */
+.reviews-section{background:#f7f5f0;position:relative;overflow:hidden}
+.reviews-section:before{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(164,138,98,.18);border-radius:50%;left:-210px;top:80px;box-shadow:0 0 0 32px rgba(164,138,98,.025),0 0 0 64px rgba(164,138,98,.02);pointer-events:none}
+.review-layout{display:grid;grid-template-columns:1fr .9fr;gap:7%;align-items:start;position:relative}
+.review-intro h2{font-size:clamp(40px,5vw,60px);margin:13px 0 16px}
+.review-intro>p{font-size:13px;color:var(--muted);line-height:1.9;max-width:440px}
+.review-proof{display:flex;align-items:center;gap:10px;margin-top:25px;color:var(--muted);font-size:11px}
+.review-proof i{width:30px;height:30px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-style:normal}
+.review-panel{background:#fffefa;border:1px solid var(--line);padding:clamp(22px,3.5vw,36px);box-shadow:var(--shadow)}
+.review-panel h3{font:500 29px var(--serif);margin:0 0 5px}
+.review-panel>p{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:22px}
+.review-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.review-field{display:grid;gap:7px;min-width:0}
+.review-field.full{grid-column:1/-1}
+.review-field label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.review-field input,.review-field select,.review-field textarea{width:100%;min-width:0;border:1px solid #ded8cc;background:#fbfaf6;padding:12px;color:var(--ink);font-size:13px;border-radius:1px}
+.review-field textarea{resize:vertical}
+.review-form .button{grid-column:1/-1;width:100%;margin-top:3px}
+.review-disclaimer{grid-column:1/-1;margin:0!important;font-size:9px!important;text-align:center}
+.review-empty{grid-column:1/-1;margin-top:30px;padding:22px;border:1px dashed rgba(164,138,98,.48);text-align:center;color:var(--muted);font-size:11px;line-height:1.8}
+.review-empty strong{display:block;font:500 23px var(--serif);color:var(--ink);margin-bottom:5px}
+.review-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.review-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid rgba(164,138,98,.35);background:#f5f1e8;color:#6e6048;font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.review-badge.verified{background:#e9eee7;border-color:#c7d3c2;color:#4d624b}
+@media(max-width:850px){.review-layout{grid-template-columns:1fr;gap:28px}}
+@media(max-width:620px){.review-layout{gap:22px}.review-panel{padding:22px 16px}.review-form{grid-template-columns:1fr}.review-field.full,.review-form .button,.review-disclaimer{grid-column:1}.review-intro h2{font-size:44px}}
+
 </style>
 </head>
 <body>
@@ -159,6 +187,31 @@ a{color:inherit}button,input,select,textarea{font:inherit}a:focus-visible,button
 <figure class="gallery-card reveal"><img src="salon.jpg" alt="Inside the salon" loading="lazy" decoding="async"><figcaption>Our space</figcaption></figure>
 <figure class="gallery-card reveal"><img src="shopfront.jpg" alt="Lovish Makeovers shop front" loading="lazy" decoding="async"><figcaption>Find us here</figcaption></figure>
 </div></div></section>
+
+<section class="section reviews-section" id="reviews">
+ <div class="container review-layout">
+  <div class="review-intro reveal">
+   <div class="eyebrow">Kind words, real experiences</div>
+   <h2 class="serif">Your experience<br>means everything.</h2>
+   <p>Had a visit at Lovish Makeovers? Share a few words about it. We appreciate every customer who takes a moment to tell us how we did.</p>
+   <div class="review-proof"><i>✦</i><span>Every review is labelled as a customer review. Verified status is added only after the salon confirms the visit.</span></div>
+   <div class="review-badges"><span class="review-badge">✦ Customer Review</span><span class="review-badge verified">✓ Verified Customer · After confirmation</span></div>
+  </div>
+  <div class="review-panel reveal">
+   <h3>Leave a review</h3>
+   <p>Your feedback goes directly to the salon on WhatsApp for review and approval.</p>
+   <form class="review-form" id="customer-review-form">
+    <div class="review-field"><label for="review-name">Your name</label><input id="review-name" name="name" required maxlength="70" placeholder="Your name"></div>
+    <div class="review-field"><label for="review-rating">Your rating</label><select id="review-rating" name="rating" required><option value="">Choose stars</option><option value="5">★★★★★ · Excellent</option><option value="4">★★★★☆ · Very good</option><option value="3">★★★☆☆ · Good</option><option value="2">★★☆☆☆ · Could be better</option><option value="1">★☆☆☆☆ · Needs improvement</option></select></div>
+    <div class="review-field full"><label for="review-service">Service you received</label><input id="review-service" name="service" required maxlength="90" placeholder="e.g. Haircut, facial, bridal makeup"></div>
+    <div class="review-field full"><label for="review-message">Your experience</label><textarea id="review-message" name="review" rows="4" required maxlength="600" placeholder="Tell us what you liked or what we could improve..."></textarea></div>
+    <button class="button" type="submit">Send my review on WhatsApp ↗</button>
+    <p class="review-disclaimer">Reviews are not published automatically. The salon will check each submission before displaying it. A Verified Customer badge is only added after the visit is confirmed.</p>
+   </form>
+  </div>
+  <div class="review-empty reveal"><strong>Real words. Real visits.</strong>Customer reviews will appear here after they have been received and approved by the salon. We do not display made-up or unverified testimonials.</div>
+ </div>
+</section>
 <section class="section booking-section" id="booking"><div class="container booking-layout">
 <div class="booking-copy reveal"><div class="eyebrow">Let's plan your visit</div><h2 class="serif">Your time.<br>Your style.</h2><p>Tell us what you are looking for and when you would like to visit. We will receive your request directly on WhatsApp and reply to confirm availability.</p><div class="booking-details"><div><span>✦</span> Daily, 9 am – 7 pm</div><div><span>✦</span> Garhdiwala, Punjab</div><div><span>✦</span> +91 62845 19912</div></div></div>
 <div class="booking reveal"><form class="booking-form" id="appointment-form">
@@ -199,6 +252,9 @@ a{color:inherit}button,input,select,textarea{font:inherit}a:focus-visible,button
  const dateField=document.getElementById('booking-date');
  if(dateField){const now=new Date();dateField.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
  if(form){form.addEventListener('submit',function(event){event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const message=['Hello Lovish Makeovers! I would like to request an appointment.','Name: '+data.get('name'),data.get('phone')?'Phone: '+data.get('phone'):'','Service: '+data.get('service'),'Preferred date: '+data.get('date'),'Preferred time: '+data.get('time'),data.get('notes')?'Notes: '+data.get('notes'):''].filter(Boolean).join('\n');const url='https://wa.me/916284519912?text='+encodeURIComponent(message);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url;});}
+
+ const reviewForm=document.getElementById('customer-review-form');
+ if(reviewForm){reviewForm.addEventListener('submit',function(event){event.preventDefault();if(!reviewForm.reportValidity())return;const data=new FormData(reviewForm);const message=['Hello Lovish Makeovers! I would like to submit a customer review.','Name: '+data.get('name'),'Rating: '+data.get('rating')+'/5 stars','Service received: '+data.get('service'),'Review: '+data.get('review'),'Please confirm my visit if eligible for a Verified Customer badge.'].join('\\n');const url='https://wa.me/916284519912?text='+encodeURIComponent(message);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url;});}
  const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
  const items=document.querySelectorAll('.reveal');
  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:.12});items.forEach(item=>observer.observe(item));}else{items.forEach(item=>item.classList.add('visible'));}
