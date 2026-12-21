@@ -2,7 +2,7 @@ name: Optimize salon photos
 
 on:
   push:
-    branches: [maintenance/seo-image-optimization-remove-reviews]
+    branches: [maintenance/fix-ci-and-webp-assets]
     paths:
       - '*.jpg'
       - 'scripts/optimize-images.mjs'
