@@ -6,7 +6,7 @@ test('homepage loads with key salon information and no console errors', async ({
   await page.goto('/');
   await expect(page).toHaveTitle(/Lovish Makeovers/);
   await expect(page.getByRole('heading', { name: /find your way/i })).toBeVisible();
-  await expect(page.getByRole('link', { name: /WhatsApp us/i })).toHaveAttribute('href', /wa\\.me/);
+  await expect(page.getByRole('link', { name: /WhatsApp us/i })).toHaveAttribute('href', /wa\.me/);
   expect(errors).toEqual([]);
 });
 
@@ -24,7 +24,7 @@ test('mobile navigation opens and closes accessibly', async ({ page, isMobile })
 test('appointment date cannot be set before today', async ({ page }) => {
   await page.goto('/');
   const date = page.locator('#booking-date');
-  await expect(date).toHaveAttribute('min', /\\d{4}-\\d{2}-\\d{2}/);
+  await expect(date).toHaveAttribute('min', /\d{4}-\d{2}-\d{2}/);
 });
 
 test('all visible images load', async ({ page }) => {
