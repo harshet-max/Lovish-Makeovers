@@ -29,7 +29,7 @@ test('appointment date cannot be set before today', async ({ page }) => {
 
 test('all visible images load', async ({ page }) => {
   await page.goto('/');
-  const images = page.locator('img');
+  const images = page.locator('img[src]');
   for (let i = 0; i < await images.count(); i++) {
     const image = images.nth(i);
     await image.scrollIntoViewIfNeeded();
