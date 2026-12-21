@@ -1,0 +1,36 @@
+name: Optimize salon photos
+
+on:
+  push:
+    branches: [maintenance/seo-image-optimization-remove-reviews]
+    paths:
+      - '*.jpg'
+      - 'scripts/optimize-images.mjs'
+      - 'package.json'
+      - '.github/workflows/optimize-images.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  webp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run optimize:images
+      - name: Commit optimized photos to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add salon.webp team.webp fade.webp beard.webp rebonding.webp shopfront.webp
+          if git diff --cached --quiet; then
+            echo "Optimized images are already up to date."
+          else
+            git commit -m "Add optimized WebP salon photos"
+            git push
+          fi
