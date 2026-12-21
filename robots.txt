@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harshet-max.github.io/Lovish-Makeovers/sitemap.xml
