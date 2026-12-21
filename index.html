@@ -253,12 +253,13 @@ a{color:inherit}button,input,select,textarea{font:inherit}a:focus-visible,button
  if(dateField){const now=new Date();dateField.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
  if(form){form.addEventListener('submit',function(event){event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const message=['Hello Lovish Makeovers! I would like to request an appointment.','Name: '+data.get('name'),data.get('phone')?'Phone: '+data.get('phone'):'','Service: '+data.get('service'),'Preferred date: '+data.get('date'),'Preferred time: '+data.get('time'),data.get('notes')?'Notes: '+data.get('notes'):''].filter(Boolean).join('\n');const url='https://wa.me/916284519912?text='+encodeURIComponent(message);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url;});}
 
- const reviewForm=document.getElementById('customer-review-form');
- if(reviewForm){reviewForm.addEventListener('submit',function(event){event.preventDefault();if(!reviewForm.reportValidity())return;const data=new FormData(reviewForm);const message=['Hello Lovish Makeovers! I would like to submit a customer review.','Name: '+data.get('name'),'Rating: '+data.get('rating')+'/5 stars','Service received: '+data.get('service'),'Review: '+data.get('review'),'Please confirm my visit if eligible for a Verified Customer badge.'].join('\\n');const url='https://wa.me/916284519912?text='+encodeURIComponent(message);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url;});}
+ // Review submissions are handled by reviews.js when the secure backend is configured.
+ // The WhatsApp fallback remains available if the owner has not completed setup.
  const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
  const items=document.querySelectorAll('.reveal');
  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:.12});items.forEach(item=>observer.observe(item));}else{items.forEach(item=>item.classList.add('visible'));}
 })();
 </script>
+<script type="module" src="reviews.js"></script>
 </body>
 </html>
