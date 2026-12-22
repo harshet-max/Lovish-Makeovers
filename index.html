@@ -243,6 +243,26 @@ a,button{-webkit-tap-highlight-color:transparent}
  .nav-cta,.button,.gallery-card img,.back-top,.field input,.field select,.field textarea{transition:none}
 }
 
+
+/* Premium multi-select service cards */
+.service-picker{min-width:0;margin:0;padding:0;border:0}
+.service-picker legend{padding:0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.service-picker-hint{margin:0 0 3px;color:var(--muted);font-size:11px;line-height:1.6}
+.service-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.service-option{position:relative;display:flex;align-items:center;gap:11px;min-height:82px;padding:13px 12px;border:1px solid #e2d9cd;background:#fffefa;cursor:pointer;transition:background .22s,border-color .22s,box-shadow .22s,transform .22s}
+.service-option:hover{border-color:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(38,39,31,.07)}
+.service-option:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.service-option:has(input:checked){border-color:var(--gold);background:#f5f1e8;box-shadow:inset 0 0 0 1px var(--gold)}
+.service-option input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.service-option-mark{flex:0 0 35px;width:35px;height:35px;display:grid;place-items:center;border:1px solid #ded2bf;border-radius:50%;color:var(--wine);font:20px var(--serif);background:linear-gradient(145deg,#f7f4ed,#eee8dc)}
+.service-option-copy{display:grid;gap:3px;min-width:0}
+.service-option-copy strong{font:500 17px/1.15 var(--serif);color:var(--ink)}
+.service-option-copy small{font-size:9px;line-height:1.4;color:var(--muted)}
+.service-option-check{margin-left:auto;align-self:flex-start;flex:0 0 19px;width:19px;height:19px;border:1px solid #d8cdbd;border-radius:50%;display:grid;place-items:center;color:transparent;font-size:11px;transition:all .2s}
+.service-option:has(input:checked) .service-option-check{background:var(--wine);border-color:var(--wine);color:#fff}
+@media(max-width:620px){.service-options{gap:8px}.service-option{min-height:86px;padding:11px 9px;gap:8px}.service-option-mark{width:30px;height:30px;flex-basis:30px;font-size:18px}.service-option-copy strong{font-size:15px}.service-option-copy small{font-size:8px}.service-option-check{width:17px;height:17px;flex-basis:17px}}
+@media(max-width:360px){.service-options{grid-template-columns:1fr}.service-option{min-height:70px}}
+
 </style>
 </head>
 <body>
@@ -290,7 +310,18 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div class="booking reveal"><form class="booking-form" id="appointment-form">
 <div class="field"><label for="booking-name">Your name · ਤੁਹਾਡਾ ਨਾਮ</label><input id="booking-name" name="name" autocomplete="name" required maxlength="80" placeholder="Enter your name"></div>
 <div class="field"><label for="booking-phone">Phone (optional) · ਫ਼ੋਨ</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91..." pattern="[0-9+() -]{7,20}"></div>
-<div class="field full"><label for="booking-service">Choose a service · ਸੇਵਾ ਚੁਣੋ</label><select id="booking-service" name="service" required><option value="">Select a service / ਸੇਵਾ ਚੁਣੋ</option><option>Haircut / ਵਾਲ ਕਟਵਾਉਣਾ</option><option>Beard trim / ਦਾੜ੍ਹੀ ਸੈੱਟ ਕਰਵਾਉਣਾ</option><option>Facial / ਫੇਸ਼ੀਅਲ</option><option>Hair colour / ਵਾਲਾਂ ਵਿੱਚ ਰੰਗ ਕਰਵਾਉਣਾ</option><option>Bridal makeup / ਦੁਲਹਨ ਦਾ ਮੇਕਅੱਪ</option><option>Other / Not sure · ਹੋਰ / ਪੱਕਾ ਨਹੀਂ</option></select></div>
+<fieldset class="service-picker field full">
+<legend>Choose your services · ਸੇਵਾਵਾਂ ਚੁਣੋ</legend>
+<p class="service-picker-hint" id="service-hint">Select one or more categories that you'd like to enquire about.</p>
+<div class="service-options" role="group" aria-describedby="service-hint">
+<label class="service-option"><input type="checkbox" name="service" value="Hair"><span class="service-option-mark" aria-hidden="true">✂</span><span class="service-option-copy"><strong>Hair</strong><small>Cut, colour &amp; treatments</small></span><span class="service-option-check" aria-hidden="true">✓</span></label>
+<label class="service-option"><input type="checkbox" name="service" value="Beard &amp; Grooming"><span class="service-option-mark" aria-hidden="true">◈</span><span class="service-option-copy"><strong>Beard &amp; Grooming</strong><small>Trim, shape &amp; style</small></span><span class="service-option-check" aria-hidden="true">✓</span></label>
+<label class="service-option"><input type="checkbox" name="service" value="Facials &amp; Skin"><span class="service-option-mark" aria-hidden="true">✧</span><span class="service-option-copy"><strong>Facials &amp; Skin</strong><small>Facials &amp; skincare</small></span><span class="service-option-check" aria-hidden="true">✓</span></label>
+<label class="service-option"><input type="checkbox" name="service" value="Bridal &amp; Makeup"><span class="service-option-mark" aria-hidden="true">♡</span><span class="service-option-copy"><strong>Bridal &amp; Makeup</strong><small>Bridal &amp; occasion looks</small></span><span class="service-option-check" aria-hidden="true">✓</span></label>
+<label class="service-option"><input type="checkbox" name="service" value="Hand &amp; Foot Care"><span class="service-option-mark" aria-hidden="true">✣</span><span class="service-option-copy"><strong>Hand &amp; Foot Care</strong><small>Nails &amp; pampering</small></span><span class="service-option-check" aria-hidden="true">✓</span></label>
+<label class="service-option"><input type="checkbox" name="service" value="Other Beauty Services"><span class="service-option-mark" aria-hidden="true">＋</span><span class="service-option-copy"><strong>Other Beauty Services</strong><small>Threading, waxing &amp; more</small></span><span class="service-option-check" aria-hidden="true">✓</span></label>
+</div>
+</fieldset>
 <div class="field"><label for="booking-date">Preferred date · ਤਾਰੀਖ</label><input id="booking-date" name="date" type="date" required></div>
 <div class="field"><label for="booking-time">Preferred time · ਸਮਾਂ</label><select id="booking-time" name="time" required><option value="">Select a time</option><option>9:00 am – 11:00 am</option><option>11:00 am – 1:00 pm</option><option>1:00 pm – 3:00 pm</option><option>3:00 pm – 5:00 pm</option><option>5:00 pm – 7:00 pm</option></select></div>
 <div class="field full"><label for="booking-notes">Anything else? (optional)</label><textarea id="booking-notes" name="notes" rows="3" maxlength="300" placeholder="Style, preferences or questions"></textarea></div>
@@ -324,7 +355,12 @@ a,button{-webkit-tap-highlight-color:transparent}
  const form=document.getElementById('appointment-form');
  const dateField=document.getElementById('booking-date');
  if(dateField){const now=new Date();dateField.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
- if(form){form.addEventListener('submit',function(event){event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const message=['Hello Lovish Makeovers! I would like to request an appointment.','Name: '+data.get('name'),data.get('phone')?'Phone: '+data.get('phone'):'','Service: '+data.get('service'),'Preferred date: '+data.get('date'),'Preferred time: '+data.get('time'),data.get('notes')?'Notes: '+data.get('notes'):''].filter(Boolean).join(String.fromCharCode(10));const url='https://wa.me/916284519912?text='+encodeURIComponent(message);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url;});}
+ if(form){
+   const serviceChoices=Array.from(form.querySelectorAll('input[name="service"]'));
+   const updateServiceValidity=()=>{if(serviceChoices.length){serviceChoices[0].setCustomValidity(serviceChoices.some(choice=>choice.checked)?'':'Please select at least one service category.');}};
+   serviceChoices.forEach(choice=>choice.addEventListener('change',updateServiceValidity));
+   form.addEventListener('submit',function(event){event.preventDefault();updateServiceValidity();if(!form.reportValidity())return;const data=new FormData(form);const services=data.getAll('service');const message=['Hello Lovish Makeovers! I would like to request an appointment.','Name: '+data.get('name'),data.get('phone')?'Phone: '+data.get('phone'):'','Services: '+services.join(', '),'Preferred date: '+data.get('date'),'Preferred time: '+data.get('time'),data.get('notes')?'Notes: '+data.get('notes'):''].filter(Boolean).join(String.fromCharCode(10));const url='https://wa.me/916284519912?text='+encodeURIComponent(message);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url;});
+ }
  const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
  const items=document.querySelectorAll('.reveal');
  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:.12});items.forEach(item=>observer.observe(item));}else{items.forEach(item=>item.classList.add('visible'));}
