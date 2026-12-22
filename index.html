@@ -291,6 +291,22 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(max-width:620px){.time-trigger{min-height:54px}.time-menu{padding:7px}.time-option{padding:11px 10px}}
 @media(prefers-reduced-motion:reduce){.time-menu{animation:none}}
 
+
+/* Refined appointment form fields */
+.booking-form .premium-field label{transition:color .22s ease,transform .22s ease;transform-origin:left center}
+.booking-form .premium-field:focus-within>label{color:var(--gold);transform:translateY(-1px)}
+.booking-form .premium-field input,.booking-form .premium-field textarea{border:1px solid #d9d0c4;background:linear-gradient(145deg,#fffefa,#fbf9f4);border-radius:2px;transition:border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.booking-form .premium-field input:hover,.booking-form .premium-field textarea:hover{border-color:#b9a486}
+.booking-form .premium-field input:focus,.booking-form .premium-field textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(164,138,98,.13);background:#fffefa}
+.phone-input-wrap{display:flex;align-items:center;min-width:0;border:1px solid #d9d0c4;background:linear-gradient(145deg,#fffefa,#fbf9f4);transition:border-color .22s ease,box-shadow .22s ease}
+.phone-input-wrap:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(164,138,98,.13);background:#fffefa}
+.phone-prefix{align-self:stretch;display:flex;align-items:center;padding:0 12px;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.04em;border-right:1px solid #e6ded3}
+.booking-form .phone-input-wrap input{flex:1;width:0;border:0;background:transparent;box-shadow:none}
+.booking-form .phone-input-wrap input:focus{outline:0;box-shadow:none}
+.booking-form .phone-input-wrap input::placeholder{color:#aaa397}
+.booking-form .notes-field textarea{min-height:116px;line-height:1.7;resize:vertical}
+.booking-form .field-hint{font-size:10px;line-height:1.5;color:var(--muted);margin-top:-2px}
+@media(prefers-reduced-motion:reduce){.booking-form .premium-field label,.booking-form .premium-field input,.booking-form .premium-field textarea,.phone-input-wrap{transition:none}}
 </style>
 </head>
 <body>
@@ -336,8 +352,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 <section class="section booking-section" id="booking"><div class="container booking-layout">
 <div class="booking-copy reveal"><div class="eyebrow">Let's plan your visit</div><h2 class="serif">Your time.<br>Your style.</h2><p>Tell us what you are looking for and when you would like to visit. We will receive your request directly on WhatsApp and reply to confirm availability.</p><div class="booking-details"><div><span>✦</span> Daily, 9 am – 7 pm</div><div><span>✦</span> Garhdiwala, Punjab</div><div><span>✦</span> +91 62845 19912</div></div></div>
 <div class="booking reveal"><form class="booking-form" id="appointment-form">
-<div class="field"><label for="booking-name">Your name · ਤੁਹਾਡਾ ਨਾਮ</label><input id="booking-name" name="name" autocomplete="name" required maxlength="80" placeholder="Enter your name"></div>
-<div class="field"><label for="booking-phone">Phone (optional) · ਫ਼ੋਨ</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91..." pattern="[0-9+() -]{7,20}"></div>
+<div class="field premium-field name-field"><label for="booking-name">Your name · ਤੁਹਾਡਾ ਨਾਮ</label><input id="booking-name" name="name" autocomplete="name" required maxlength="80" placeholder="Enter your name"></div>
+<div class="field premium-field phone-field"><label for="booking-phone">Phone (optional) · ਫ਼ੋਨ</label><div class="phone-input-wrap"><span class="phone-prefix" aria-hidden="true">+91</span><input id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="Enter phone number" pattern="[0-9+() -]{7,20}"></div></div>
 <fieldset class="service-picker field full">
 <legend>Choose your services · ਸੇਵਾਵਾਂ ਚੁਣੋ</legend>
 <p class="service-picker-hint" id="service-hint">Select one or more categories that you'd like to enquire about.</p>
@@ -362,7 +378,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <label class="time-option"><input type="radio" name="time" value="3:00 pm – 5:00 pm"><span><strong>3:00 pm – 5:00 pm</strong><small>Afternoon appointment</small></span><i aria-hidden="true">✓</i></label>
 <label class="time-option"><input type="radio" name="time" value="5:00 pm – 7:00 pm"><span><strong>5:00 pm – 7:00 pm</strong><small>Evening appointment</small></span><i aria-hidden="true">✓</i></label>
 </div></details></div>
-<div class="field full"><label for="booking-notes">Anything else? (optional)</label><textarea id="booking-notes" name="notes" rows="3" maxlength="300" placeholder="Style, preferences or questions"></textarea></div>
+<div class="field full premium-field notes-field"><label for="booking-notes">Anything else? (optional)</label><textarea id="booking-notes" name="notes" rows="4" maxlength="300" placeholder="Tell us about your preferred style or any requirements…"></textarea><span class="field-hint">A few details help us prepare for your visit.</span></div>
 <button class="button" type="submit">Send appointment request on WhatsApp ↗</button>
 <p class="booking-note">This sends your request to the salon on WhatsApp. Your appointment is not confirmed until the salon replies and confirms availability.<br><span lang="pa">ਇਸ ਨਾਲ ਤੁਹਾਡੀ ਬੇਨਤੀ ਸੈਲੂਨ ਨੂੰ ਵਟਸਐਪ 'ਤੇ ਭੇਜੀ ਜਾਵੇਗੀ। ਸੈਲੂਨ ਵੱਲੋਂ ਜਵਾਬ ਦੇ ਕੇ ਸਮਾਂ ਪੱਕਾ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੀ ਤੁਹਾਡੀ ਮੁਲਾਕਾਤ ਪੱਕੀ ਹੋਵੇਗੀ।</span></p>
 </form></div></div></section>
