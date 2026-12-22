@@ -263,6 +263,34 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(max-width:620px){.service-options{gap:8px}.service-option{min-height:86px;padding:11px 9px;gap:8px}.service-option-mark{width:30px;height:30px;flex-basis:30px;font-size:18px}.service-option-copy strong{font-size:15px}.service-option-copy small{font-size:8px}.service-option-check{width:17px;height:17px;flex-basis:17px}}
 @media(max-width:360px){.service-options{grid-template-columns:1fr}.service-option{min-height:70px}}
 
+
+/* Premium appointment time selector */
+.time-picker{min-width:0}
+.time-picker-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.time-dropdown{position:relative}
+.time-trigger{list-style:none;min-height:53px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 13px;border:1px solid #ded4c7;border-radius:2px;background:linear-gradient(135deg,#fffefa,#f8f5ee);cursor:pointer;transition:border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.time-trigger::-webkit-details-marker{display:none}
+.time-trigger:hover,.time-dropdown[open] .time-trigger{border-color:var(--gold);box-shadow:0 5px 18px rgba(36,37,31,.07);background:#fffefa}
+.time-trigger-copy{display:grid;gap:2px;text-align:left}
+.time-trigger-copy small{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.time-trigger-copy strong{font-size:13px;font-weight:600;color:var(--ink)}
+.time-trigger-icon{width:27px;height:27px;display:grid;place-items:center;border:1px solid rgba(164,138,98,.32);border-radius:50%;color:var(--gold);font-size:18px;line-height:1;transition:transform .22s ease,background .22s ease}
+.time-dropdown[open] .time-trigger-icon{transform:rotate(180deg);background:#f1eee6}
+.time-menu{display:grid;gap:6px;padding:9px;margin-top:7px;border:1px solid rgba(164,138,98,.32);background:#fffefa;box-shadow:0 16px 34px rgba(36,37,31,.11);animation:timeMenuIn .2s ease both}
+.time-option{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid transparent;background:#f8f6f1;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.time-option:hover{background:#f0ece3;border-color:#d8c8aa;transform:translateX(2px)}
+.time-option input{position:absolute;opacity:0;width:1px;height:1px}
+.time-option>span{display:grid;gap:1px;flex:1}
+.time-option strong{font-size:12px;font-weight:600;color:var(--ink)}
+.time-option small{font-size:10px;color:var(--muted)}
+.time-option i{font-style:normal;width:21px;height:21px;border:1px solid #d8cdbb;border-radius:50%;display:grid;place-items:center;font-size:11px;color:transparent;transition:all .18s ease}
+.time-option:has(input:checked){background:#eeece4;border-color:var(--gold)}
+.time-option:has(input:checked) i{background:var(--wine);border-color:var(--wine);color:#fff}
+.time-option:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+@keyframes timeMenuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){.time-trigger{min-height:54px}.time-menu{padding:7px}.time-option{padding:11px 10px}}
+@media(prefers-reduced-motion:reduce){.time-menu{animation:none}}
+
 </style>
 </head>
 <body>
@@ -323,7 +351,17 @@ a,button{-webkit-tap-highlight-color:transparent}
 </div>
 </fieldset>
 <div class="field"><label for="booking-date">Preferred date · ਤਾਰੀਖ</label><input id="booking-date" name="date" type="date" required></div>
-<div class="field"><label for="booking-time">Preferred time · ਸਮਾਂ</label><select id="booking-time" name="time" required><option value="">Select a time</option><option>9:00 am – 11:00 am</option><option>11:00 am – 1:00 pm</option><option>1:00 pm – 3:00 pm</option><option>3:00 pm – 5:00 pm</option><option>5:00 pm – 7:00 pm</option></select></div>
+<div class="time-picker field">
+<span class="time-picker-label" id="booking-time-label">Preferred time · ਸਮਾਂ</span>
+<details class="time-dropdown" id="time-dropdown">
+<summary class="time-trigger" aria-labelledby="booking-time-label"><span class="time-trigger-copy"><small>Choose a time slot</small><strong data-time-value>Select a preferred time</strong></span><span class="time-trigger-icon" aria-hidden="true">⌄</span></summary>
+<div class="time-menu" role="radiogroup" aria-labelledby="booking-time-label">
+<label class="time-option"><input id="booking-time" type="radio" name="time" value="9:00 am – 11:00 am" required><span><strong>9:00 am – 11:00 am</strong><small>Morning appointment</small></span><i aria-hidden="true">✓</i></label>
+<label class="time-option"><input type="radio" name="time" value="11:00 am – 1:00 pm"><span><strong>11:00 am – 1:00 pm</strong><small>Late morning</small></span><i aria-hidden="true">✓</i></label>
+<label class="time-option"><input type="radio" name="time" value="1:00 pm – 3:00 pm"><span><strong>1:00 pm – 3:00 pm</strong><small>Afternoon appointment</small></span><i aria-hidden="true">✓</i></label>
+<label class="time-option"><input type="radio" name="time" value="3:00 pm – 5:00 pm"><span><strong>3:00 pm – 5:00 pm</strong><small>Afternoon appointment</small></span><i aria-hidden="true">✓</i></label>
+<label class="time-option"><input type="radio" name="time" value="5:00 pm – 7:00 pm"><span><strong>5:00 pm – 7:00 pm</strong><small>Evening appointment</small></span><i aria-hidden="true">✓</i></label>
+</div></details></div>
 <div class="field full"><label for="booking-notes">Anything else? (optional)</label><textarea id="booking-notes" name="notes" rows="3" maxlength="300" placeholder="Style, preferences or questions"></textarea></div>
 <button class="button" type="submit">Send appointment request on WhatsApp ↗</button>
 <p class="booking-note">This sends your request to the salon on WhatsApp. Your appointment is not confirmed until the salon replies and confirms availability.<br><span lang="pa">ਇਸ ਨਾਲ ਤੁਹਾਡੀ ਬੇਨਤੀ ਸੈਲੂਨ ਨੂੰ ਵਟਸਐਪ 'ਤੇ ਭੇਜੀ ਜਾਵੇਗੀ। ਸੈਲੂਨ ਵੱਲੋਂ ਜਵਾਬ ਦੇ ਕੇ ਸਮਾਂ ਪੱਕਾ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੀ ਤੁਹਾਡੀ ਮੁਲਾਕਾਤ ਪੱਕੀ ਹੋਵੇਗੀ।</span></p>
@@ -359,7 +397,14 @@ a,button{-webkit-tap-highlight-color:transparent}
    const serviceChoices=Array.from(form.querySelectorAll('input[name="service"]'));
    const updateServiceValidity=()=>{if(serviceChoices.length){serviceChoices[0].setCustomValidity(serviceChoices.some(choice=>choice.checked)?'':'Please select at least one service category.');}};
    serviceChoices.forEach(choice=>choice.addEventListener('change',updateServiceValidity));
-   form.addEventListener('submit',function(event){event.preventDefault();updateServiceValidity();if(!form.reportValidity())return;const data=new FormData(form);const legacyService=data.get('service');const services=data.getAll('service');if(!services.length&&legacyService)services.push(legacyService);const message=['Hello Lovish Makeovers! I would like to request an appointment.','Name: '+data.get('name'),data.get('phone')?'Phone: '+data.get('phone'):'','Services: '+services.join(', '),'Preferred date: '+data.get('date'),'Preferred time: '+data.get('time'),data.get('notes')?'Notes: '+data.get('notes'):''].filter(Boolean).join(String.fromCharCode(10));const url='https://wa.me/916284519912?text='+encodeURIComponent(message);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url;});
+   const timeDropdown=form.querySelector('#time-dropdown');
+   const timeChoices=Array.from(form.querySelectorAll('input[name="time"]'));
+   const timeValue=form.querySelector('[data-time-value]');
+   const updateTimeSelection=()=>{const selected=timeChoices.find(choice=>choice.checked);if(timeValue)timeValue.textContent=selected?selected.value:'Select a preferred time';if(timeChoices[0])timeChoices[0].setCustomValidity(selected?'':'Please choose a preferred appointment time.');};
+   timeChoices.forEach(choice=>choice.addEventListener('change',()=>{updateTimeSelection();if(timeDropdown)timeDropdown.open=false;}));
+   if(timeChoices[0])timeChoices[0].addEventListener('invalid',()=>{if(timeDropdown)timeDropdown.open=true;});
+   updateTimeSelection();
+   form.addEventListener('submit',function(event){event.preventDefault();updateServiceValidity();updateTimeSelection();if(!form.reportValidity())return;const data=new FormData(form);const legacyService=data.get('service');const services=data.getAll('service');if(!services.length&&legacyService)services.push(legacyService);const message=['Hello Lovish Makeovers! I would like to request an appointment.','Name: '+data.get('name'),data.get('phone')?'Phone: '+data.get('phone'):'','Services: '+services.join(', '),'Preferred date: '+data.get('date'),'Preferred time: '+data.get('time'),data.get('notes')?'Notes: '+data.get('notes'):''].filter(Boolean).join(String.fromCharCode(10));const url='https://wa.me/916284519912?text='+encodeURIComponent(message);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url;});
  }
  const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
  const items=document.querySelectorAll('.reveal');
